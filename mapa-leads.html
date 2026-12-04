@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de leads Mireia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: claro y práctico, para el equipo (Carlos, Nuria, Mireia); se entiende sin saber nada técnico
+   IDEA: un plano de recorrido: el lead entra por la izquierda y sale ordenado en MailerLite por la derecha
+   PICTURE: el diagrama de 4 estaciones (origen → formulario → motor → MailerLite) a todo el ancho
+   COLOUR and TYPE: marca de Mireia (crema #f4f0e8, tierra #42392A, marrón #745633) + 3 colores de ruta; Montserrat
+   LAYOUT: plano arriba, luego rutas, MailerLite, UTMs, hoja y estado; todo apila en móvil */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f0e8,#1d1914);--card:light-dark(#fffdf9,#28221b);--ink:light-dark(#42392a,#efe7da);--soft:light-dark(#6f6453,#b9ad9a);
+--line:light-dark(#e2d9ca,#3d352b);--brand:light-dark(#745633,#d4ae7e);--brandbg:light-dark(#eee4d4,#3a2f22);
+--grow:light-dark(#1f6f5c,#6fd0b5);--growbg:light-dark(#dcefe8,#1d3a32);
+--learn:light-dark(#9a5a12,#f0b46a);--learnbg:light-dark(#f7e6cf,#43301a);
+--gen:light-dark(#4a5a8a,#a9b8ea);--genbg:light-dark(#e3e7f3,#262d44);
+--rev:light-dark(#8a3d5f,#e9a2c2);--revbg:light-dark(#f3e1e9,#3f2532)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 12px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,2.8vw,32px);line-height:1.1;margin:0 0 8px;font-weight:800;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 10px;max-width:70ch}.lead{font-size:17px;color:var(--soft)}
+.small{font-size:13px;color:var(--soft)}
+code{font-size:13px;background:var(--brandbg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 0 2px;margin-top:18px}
+nav a{flex:none;color:var(--brand);text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line);border-radius:99px;padding:8px 14px;background:var(--card)}
+nav a:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* plano */
+.map{display:grid;grid-template-columns:1fr 34px 1.15fr 34px 1fr 34px 1.25fr;align-items:stretch;margin-top:28px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 0 var(--line)}
+.st .n{font-size:12px;font-weight:700;color:var(--brand)}
+.st h3{font-size:18px}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--brand)}
+.arrow svg{width:26px;height:26px}
+.chip{display:flex;gap:8px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.35}
+.chip b{display:block;font-weight:700}
+.chip i{font-style:normal;font-size:12px;color:var(--soft)}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:4px;background:var(--brand)}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.g{background:var(--growbg);color:var(--grow)}.l{background:var(--learnbg);color:var(--learn)}.n2{background:var(--genbg);color:var(--gen)}.r{background:var(--revbg);color:var(--rev)}.b{background:var(--brandbg);color:var(--brand)}
+.utmline{margin-top:14px;border:1.5px dashed var(--brand);border-radius:12px;padding:10px 14px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+/* rutas */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.q{font-weight:700;font-size:14px;margin:14px 0 8px;color:var(--soft)}
+.out{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px;align-items:start;border-top:1px solid var(--line);padding:12px 0}
+.out:first-of-type{border-top:0}
+.out .who{font-size:14.5px;line-height:1.4}
+.out .res{display:flex;flex-direction:column;gap:5px;font-size:13.5px}
+/* tablas */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:700;background:var(--brandbg)}
+tr:last-child td{border-bottom:0}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.big{font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;font-size:14px}
+.flow span.s{overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.flow span.a{color:var(--brand);font-weight:800}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.ok{color:var(--grow);font-weight:800;flex:none}.pend{color:var(--learn);font-weight:800;flex:none}
+.warn{background:var(--learnbg);border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:14px}
+footer{font-size:13px;color:var(--soft)}
+@media(max-width:980px){.map{grid-template-columns:1fr}.arrow{height:30px}.arrow svg{transform:rotate(90deg)}}
+@media(max-width:760px){.two,.kv{grid-template-columns:1fr}.out{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+  <h1>Cómo entra cada lead y cómo queda ordenado en MailerLite</h1>
+  <p class="lead">Mireia Trepat · Learn &amp; Grow. Todo lo que aparece aquí está construido y probado con envíos reales el 4 de diciembre de 2026, salvo lo marcado como pendiente.</p>
+  <nav class="scroll" aria-label="Secciones">
+    <a href="#plano">El recorrido</a><a href="#rutas">Rutas</a><a href="#mailerlite">MailerLite</a><a href="#utms">UTMs</a><a href="#hoja">Hoja de respuestas</a><a href="#estado">Estado y siguientes pasos</a>
+  </nav>
+
+  <section id="plano" class="map" aria-label="Recorrido del lead">
+    <div class="st">
+      <span class="n">1 · Origen</span><h3>De dónde viene</h3>
+      <div class="chip"><span class="dot"></span><div><b>Contenido orgánico</b><i>Instagram, LinkedIn, YouTube</i></div></div>
+      <div class="chip"><span class="dot"></span><div><b>Anuncios</b><i>Meta y otros</i></div></div>
+      <div class="chip"><span class="dot"></span><div><b>Web y landings</b><i>páginas de recurso, Grow, Learn</i></div></div>
+      <div class="chip"><span class="dot"></span><div><b>Emails y enlaces directos</b><i>newsletter, bio, mensajes</i></div></div>
+    </div>
+    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+    <div class="st">
+      <span class="n">2 · Formulario (Tally)</span><h3>Dónde deja sus datos</h3>
+      <div class="chip"><span class="dot" style="background:var(--grow)"></span><div><b>Grow</b><i>tally.so/r/OQ5qyk · solicitud de mentoría</i></div></div>
+      <div class="chip"><span class="dot"></span><div><b>BP de una página</b><i>tally.so/r/2jN90D · recurso</i></div></div>
+      <div class="chip"><span class="dot"></span><div><b>Revisa tu web en 15 min</b><i>tally.so/r/1W7Q81 · recurso</i></div></div>
+      <div class="chip"><span class="dot"></span><div><b>Las 6 decisiones</b><i>tally.so/r/M1zjBk · masterclass</i></div></div>
+      <p class="small">Los 3 de recurso son idénticos por dentro; solo cambia el título.</p>
+    </div>
+    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+    <div class="st">
+      <span class="n">3 · Motor (Apps Script)</span><h3>Qué pasa al enviar</h3>
+      <div class="chip"><span class="dot"></span><div><b>Lee las respuestas</b><i>Tally las manda al momento por webhook</i></div></div>
+      <div class="chip"><span class="dot"></span><div><b>Decide la ruta</b><i>con las mismas reglas que el formulario</i></div></div>
+      <div class="chip"><span class="dot"></span><div><b>Guarda una fila</b><i>en la Hoja, una pestaña por formulario</i></div></div>
+      <div class="chip"><span class="dot"></span><div><b>Lo da de alta en MailerLite</b><i>si falla, lo reintenta cada 15 min</i></div></div>
+    </div>
+    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+    <div class="st">
+      <span class="n">4 · MailerLite</span><h3>Cómo queda ordenado</h3>
+      <div class="chip"><span class="dot"></span><div><b>Grupo = por dónde entró</b><i>es lo que dispara cada automatización de Nuria</i></div></div>
+      <div class="chip"><span class="dot"></span><div><b>Campos = quién es</b><i>ruta, momento, tipo de negocio, facturación, recurso, UTMs</i></div></div>
+      <div class="chip"><span class="dot"></span><div><b>Estado: activo</b><i>ha aceptado la casilla de emails</i></div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px"><span class="pill g">Grow</span><span class="pill r">Revisión manual</span><span class="pill l">Learn</span><span class="pill n2">Lista general</span></div>
+    </div>
+  </section>
+  <div class="utmline"><strong>Las UTMs viajan con el lead en todo el recorrido:</strong> enlace con <code>?utm_source=…</code> → campo oculto en Tally → columnas de la Hoja → campos <code>utm_*</code> en MailerLite</div>
+</div></header>
+
+<section id="rutas" class="band" style="background:var(--card)"><div class="wrap">
+  <h2>Las rutas: a quién se manda dónde y por qué</h2>
+  <p>Cada formulario hace pocas preguntas y con ellas decide qué le conviene a esa persona. El lead ve una pantalla final distinta según su caso, y en MailerLite queda marcado con su ruta para que el seguimiento sea el adecuado.</p>
+  <div class="two">
+    <div class="card">
+      <h3>Formularios de recurso (los 3 lead magnets)</h3>
+      <p class="small">Preguntas: nombre, email, tipo de negocio, momento y facturación. La facturación no se pregunta a quien todavía no vende.</p>
+      <div class="out"><div class="who"><span class="pill g">Grow</span><br>Factura <b>100.000 € o más</b>, sea cual sea su negocio</div><div class="res"><span>Ve: «¡Listo! Te acabo de enviar el recurso…»</span><span>Grupo: el del recurso</span><span>Por qué: tiene tamaño para el acompañamiento 1:1</span></div></div>
+      <div class="out"><div class="who"><span class="pill l">Learn</span><br><b>Marca de producto físico</b> que factura menos de 100.000 € o aún no vende</div><div class="res"><span>Ve: el mismo mensaje + el módulo 1 gratis de Learn</span><span>Grupo: el del recurso</span><span>Por qué: Learn está pensado justo para esta etapa</span></div></div>
+      <div class="out"><div class="who"><span class="pill n2">Lista general</span><br><b>Servicios, infoproductos u otro</b> por debajo de 100.000 €</div><div class="res"><span>Ve: solo el mensaje del recurso</span><span>Grupos: el del recurso + «Lista general»</span><span>Por qué: Learn y Grow son para marcas de producto físico</span></div></div>
+    </div>
+    <div class="card">
+      <h3>Formulario Grow (mentoría)</h3>
+      <p class="small">Preguntas extra: empresa, equipo, reto, cuándo empezar y si contempla la inversión (desde 3.000 €/mes + IVA).</p>
+      <div class="out"><div class="who"><span class="pill g">Llamada</span><br>Producto físico + 100.000 € o más + «Sí, encaja con lo que tengo previsto»</div><div class="res"><span>Ve: enlace para reservar llamada en Cal.com</span><span>Grupo: Grow · Solicitud de llamada</span></div></div>
+      <div class="out"><div class="who"><span class="pill r">Revisión manual</span><br>100.000 € o más y «Tendría que valorarlo», o «Sí» sin ser producto físico</div><div class="res"><span>Ve: «Te escribiremos en un máximo de 3 días laborables»</span><span>Grupo: Grow · Revisión manual</span></div></div>
+      <div class="out"><div class="who"><span class="pill l">Learn</span><br>Todos los demás (menos de 100.000 € o «Ahora mismo no»)</div><div class="res"><span>Ve: la historia de Freshly + el módulo 1 gratis</span><span>Grupo: Grow · Derivado a Learn</span></div></div>
+    </div>
+  </div>
+  <p class="warn"><strong>Pendiente de Mireia:</strong> el corte está en 100.000 €. Si prefiere otro, se cambia en los 4 formularios y en el motor a la vez.</p>
+</div></section>
+
+<section id="mailerlite" class="band"><div class="wrap">
+  <h2>MailerLite: grupos para disparar, campos para segmentar</h2>
+  <p>MailerLite no tiene «etiquetas» como tal: los <b>grupos</b> hacen ese papel. La regla es sencilla: el grupo dice <b>por dónde entró</b> y arranca su automatización; los campos dicen <b>quién es</b> y sirven para filtrar y segmentar.</p>
+  <div class="scroll" style="margin-top:18px"><table class="stack">
+    <thead><tr><th>Grupo</th><th>Quién entra</th><th>Para qué sirve</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill b">LM · BP de una página</span></td><td>Todo el que pide ese recurso</td><td>Email de entrega del recurso + su secuencia</td></tr>
+      <tr><td><span class="pill b">LM · Revisa tu web en 15 min</span></td><td>Todo el que pide ese recurso</td><td>Email de entrega del recurso + su secuencia</td></tr>
+      <tr><td><span class="pill b">LM · Las 6 decisiones</span></td><td>Todo el que se apunta a la masterclass</td><td>Email de acceso + su secuencia</td></tr>
+      <tr><td><span class="pill n2">Lista general</span></td><td>Recursos: servicios u otro por debajo de 100.000 €</td><td>Newsletter y contenido general</td></tr>
+      <tr><td><span class="pill g">Grow · Solicitud de llamada</span></td><td>Grow, ruta llamada</td><td>Recordatorios y preparación de la llamada</td></tr>
+      <tr><td><span class="pill r">Grow · Revisión manual</span></td><td>Grow, ruta revisión</td><td>Aviso interno y respuesta en 3 días laborables</td></tr>
+      <tr><td><span class="pill l">Grow · Derivado a Learn</span></td><td>Grow, resto de casos</td><td>Secuencia hacia Learn</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:10px">En la cuenta hay otros grupos que ya existían y que este sistema no toca: Learn · Módulo gratis, Learn · Alumnos del curso, Landing · Formulario mentorías, Landing y Compra · lead magnet caso Freshly, y Web · Mireia Trepat.</p>
+
+  <h3 style="margin-top:28px">Campos de cada contacto</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Campo</th><th>Ejemplo</th><th>Lo rellena</th><th>Si vuelve a entrar</th></tr></thead>
+    <tbody>
+      <tr><td><code>name</code></td><td>Laura</td><td>Todos</td><td>Se actualiza</td></tr>
+      <tr><td><code>ruta</code></td><td>Grow · Learn · Lista general · Grow · llamada…</td><td>Todos</td><td>Se queda la última</td></tr>
+      <tr><td><code>lead_magnet</code></td><td>bp-una-pagina · revisa-tu-web · las-6-decisiones</td><td>Recursos</td><td>Se queda el último</td></tr>
+      <tr><td><code>tipo_negocio</code></td><td>Marca de producto físico</td><td>Todos</td><td>Se actualiza</td></tr>
+      <tr><td><code>momento</code></td><td>Vendo de forma recurrente y quiero crecer</td><td>Todos</td><td>Se actualiza</td></tr>
+      <tr><td><code>facturacion</code></td><td>100.000 - 500.000 €</td><td>Todos (vacío si aún no vende)</td><td>Se actualiza</td></tr>
+      <tr><td><code>company</code></td><td>Nombre o web de la marca</td><td>Solo Grow</td><td>Se actualiza</td></tr>
+      <tr><td><code>utm_source / medium / campaign / content</code></td><td>instagram · organic · lm-bp · reel-03</td><td>Todos, si el enlace las lleva</td><td>Se queda la última visita</td></tr>
+    </tbody>
+  </table></div>
+  <div class="two">
+    <div class="card"><h3>Si alguien pide dos recursos</h3><p class="big">Queda en los <b>dos grupos</b> y recibe las dos entregas. Los campos se quedan con lo último que contestó: su ruta, su recurso y sus UTMs más recientes. El historial completo está en la Hoja.</p></div>
+    <div class="card"><h3>Si alguien de un recurso pide luego Grow</h3><p class="big">Se añade al grupo de Grow que le toque sin salir del grupo del recurso, y su <code>ruta</code> pasa a la de Grow. Así Nuria puede excluir de las secuencias de recurso a quien ya está en Grow.</p></div>
+  </div>
+</div></section>
+
+<section id="utms" class="band" style="background:var(--card)"><div class="wrap">
+  <h2>UTMs: de qué pieza viene cada lead</h2>
+  <p>Funcionan en los 4 formularios. Probadas con envíos reales: llegan a la Hoja y a MailerLite, y sin UTMs el lead entra igual, con esos campos vacíos.</p>
+  <div class="flow"><span class="s">tally.so/r/2jN90D<b>?utm_source=instagram&amp;utm_medium=organic&amp;utm_campaign=lm-bp&amp;utm_content=reel-03</b></span><span class="a">→</span><span class="s">Hoja · columnas M a P</span><span class="a">→</span><span class="s">MailerLite · campos utm_*</span></div>
+  <h3 style="margin-top:18px">Cómo nombrarlas (propuesta para usar siempre igual)</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Parámetro</th><th>Qué responde</th><th>Valores</th></tr></thead>
+    <tbody>
+      <tr><td><code>utm_source</code></td><td>¿Dónde estaba?</td><td>instagram · linkedin · youtube · meta · newsletter · web</td></tr>
+      <tr><td><code>utm_medium</code></td><td>¿Cómo llegó?</td><td>organic · paid · email · bio · referral</td></tr>
+      <tr><td><code>utm_campaign</code></td><td>¿A qué oferta?</td><td>lm-bp · lm-revisa-web · lm-6-decisiones · grow · learn</td></tr>
+      <tr><td><code>utm_content</code></td><td>¿Qué pieza concreta?</td><td>reel-03 · carrusel-numeros · anuncio-v2…</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:10px">Siempre en minúsculas, sin espacios ni tildes, con guiones.</p>
+  <p class="warn"><strong>A comprobar al incrustar en la web:</strong> con el enlace directo de Tally funcionan, eso ya está probado. Cuando los formularios se incrusten en las páginas de la web, hay que comprobar que las UTMs de la página pasan al formulario. Se prueba en cuanto existan esas páginas.</p>
+</div></section>
+
+<section id="hoja" class="band"><div class="wrap">
+  <h2>La Hoja de respuestas: la copia de seguridad de todo</h2>
+  <div class="kv">
+    <div class="card"><h3>Una pestaña por formulario</h3><p>Grow · LM · BP de una página · LM · Revisa tu web · LM · Las 6 decisiones. Si mañana hay un formulario nuevo, su pestaña se crea sola.</p></div>
+    <div class="card"><h3>Una fila por envío</h3><p>Fecha, ruta, todas las respuestas y las 4 UTMs. Aunque MailerLite falle, el lead nunca se pierde.</p></div>
+    <div class="card"><h3>Columna «Estado MailerLite»</h3><p><span class="pill g">OK</span> si entró bien. <span class="pill l">Error</span> si no: se reintenta solo cada 15 minutos, y el detalle dice por qué.</p></div>
+  </div>
+  <p class="small" style="margin-top:12px">Hoja «Formularios Mireia Trepat · Respuestas», en el Drive de Mireia: MATERIAL › 02 Material estratégico + mentoría.</p>
+</div></section>
+
+<section id="estado" class="band" style="background:var(--card)"><div class="wrap">
+  <h2>Estado y siguientes pasos</h2>
+  <div class="two">
+    <div><h3>Funcionando y probado</h3><ul class="check">
+      <li><span class="ok">✓</span>Grow: 3 rutas, Cal.com para la llamada, Hoja y MailerLite</li>
+      <li><span class="ok">✓</span>3 formularios de recurso: 3 rutas cada uno, pregunta de facturación que se oculta</li>
+      <li><span class="ok">✓</span>Grupos y campos en MailerLite, contacto activo con consentimiento</li>
+      <li><span class="ok">✓</span>UTMs con enlace directo, también sin UTMs</li>
+      <li><span class="ok">✓</span>Reintento automático si MailerLite falla</li>
+    </ul></div>
+    <div><h3>Lo siguiente</h3><ul class="check">
+      <li><span class="pend">→</span><span><b>Nuria:</b> automatizaciones de MailerLite, una por grupo (entrega de cada recurso, Grow y Lista general)</span></li>
+      <li><span class="pend">→</span><span><b>Recursos:</b> tener los 3 archivos o enlaces finales para los emails de entrega</span></li>
+      <li><span class="pend">→</span><span><b>Web:</b> páginas de cada recurso con su formulario incrustado, y comprobar ahí las UTMs</span></li>
+      <li><span class="pend">→</span><span><b>Learn:</b> formulario del módulo 1 gratis en la landing de Learn (grupo Learn · Módulo gratis)</span></li>
+      <li><span class="pend">→</span><span><b>Mireia:</b> confirmar el corte de 100.000 €, horario real en Cal.com y calendarios a revisar</span></li>
+      <li><span class="pend">→</span><span><b>Enlace del módulo 1:</b> cambiar el provisional por el definitivo cuando la web esté publicada</span></li>
+      <li><span class="pend">→</span><span><b>Seguridad:</b> regenerar la clave de MailerLite</span></li>
+    </ul></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Navy Marketing para Mireia Trepat · actualizado el 4 de diciembre de 2026</div></footer>
+</body>
+</html>
